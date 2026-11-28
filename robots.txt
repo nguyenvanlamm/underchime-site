@@ -1,0 +1,41 @@
+# Underchime site. Crawlers read robots.txt only at the host root
+# (https://nguyenvanlamm.github.io/robots.txt), which should list this sitemap; this copy documents the intent.
+# Search engines and AI bots (search, on-demand and training) are all welcome.
+User-agent: *
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+Sitemap: https://nguyenvanlamm.github.io/underchime-site/sitemap.xml
