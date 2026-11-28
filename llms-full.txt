@@ -10,9 +10,9 @@ This file holds the full text of every page on https://nguyenvanlamm.github.io/u
 
 ### Ride the tune. Slip through the holes.
 
-Underchime is a music-box runner for iPhone. A steel bead rides a punched paper strip at the tune's tempo, and every hole is a door to the strip's other side.
+Underchime is a music-box runner for iPhone. A steel bead rides a punched paper strip at the tune's tempo; flick over a hole and it slips through to the strip's other side.
 
-Coming soon to the App Store, iPhone.
+Coming soon to the App Store for iPhone.
 
 ### Most runners ask for reflexes and nothing else.
 
@@ -22,7 +22,7 @@ Dodge left, dodge right, start over, watch an ad. Underchime gives the beat a se
 
 - **Two faces, one strip.** Pins, steel combs, star wheels and hammers block lanes on one face. Below the paper they show as shadows, so you read both sides at once.
 - **Doors on the beat.** Every hole you slip through rings a chime in time with the tune. Thirty tunes on three reels, all composed and synthesised for the game.
-- **Fair to try again.** Pass a refrain mark and an Encore plays on from there. Felt soaks up one knock. No lives, no timers, no waiting.
+- **Fair to try again.** Pass a refrain mark and an Encore plays on from there. A Felt soaks up one knock. No lives, no timers, no waiting.
 
 ### How it plays
 
@@ -34,7 +34,7 @@ Dodge left, dodge right, start over, watch an ad. Underchime gives the beat a se
 
 - **First Reel**: ten tunes, free.
 - **Second Reel** and **Third Reel**: ten tunes each, one-time purchases.
-- **Encore Tickets**: a small pack of Encores and Felts.
+- **Encore Tickets**: optional, a small pack of Encores and Felts you can buy again.
 
 No ads. No tracking. No account. Plays offline.
 

@@ -80,10 +80,17 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;125,800&family=Instrument+Sans:wght@400;600&family=Martian+Mono:wght@500&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Self-hosted Latin subsets (SIL OFL 1.1, licences in assets/fonts/): no third-party font requests. */
+  @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin.woff2") format("woff2");
+    font-weight: 700 800; font-stretch: 112% 125%; font-display: swap; }
+  @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin.woff2") format("woff2");
+    font-weight: 400 600; font-display: swap; }
+  @font-face { font-family: "Martian Mono"; src: url("assets/fonts/martian-mono-latin.woff2") format("woff2");
+    font-weight: 500; font-display: swap; }
   :root {
     --garnet: #4e141d; --garnet-lo: #2a0b11; --garnet-hi: #6b1d29;
     --celadon: #bfd5c4; --celadon-ink: #17302a; --copper: #e8a47c; --copper-ink: #2a1510;
@@ -93,7 +100,11 @@
   body { margin: 0; background: linear-gradient(180deg, var(--garnet-hi), var(--garnet) 40%, var(--garnet-lo)); color: var(--text);
          font: 17px/1.6 "Instrument Sans", system-ui, -apple-system, sans-serif; }
   a { color: var(--copper); }
-  a:focus-visible, .cta:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+  a:focus-visible, .cta:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+  .strip a:focus-visible { outline-color: var(--garnet); }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 2; background: var(--copper); color: var(--copper-ink);
+          padding: 12px 16px; border-radius: 3px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
   header { padding: 28px 0 8px; display: flex; align-items: center; gap: 12px; }
   header img { width: 40px; height: 40px; border-radius: 9px; }
@@ -105,7 +116,13 @@
   .sub { font-size: 20px; color: var(--text2); max-width: 34em; margin: 0 0 28px; }
   .cta { display: inline-block; background: var(--copper); color: var(--copper-ink); font: 700 18px/1 "Archivo", sans-serif;
          padding: 16px 22px; border-radius: 3px; text-decoration: none; }
-  .soon { display: block; margin-top: 12px; font: 500 13px/1.4 "Martian Mono", monospace; color: var(--text2); letter-spacing: .04em; }
+  .soon { display: block; margin-top: 12px; font: 500 13px/1.4 "Martian Mono", monospace; color: var(--text2); letter-spacing: .04em; text-transform: uppercase; }
+  .nowrap { white-space: nowrap; }
+  .share { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0; background: none; border: 0;
+           color: var(--copper); font: 600 16px/1.2 "Instrument Sans", system-ui, sans-serif; text-decoration: underline;
+           text-underline-offset: 3px; cursor: pointer; }
+  .share[hidden] { display: none; }
+  .share-note { display: block; font-size: 15px; color: var(--text2); }
   .phone { justify-self: center; width: min(320px, 80vw); border-radius: 28px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
   .phone img { display: block; width: 100%; height: auto; }
   /* A strip of celadon film with sprocket holes: the game's material. */
@@ -122,32 +139,39 @@
   .steps li::before { content: counter(step, decimal-leading-zero); display: block; font: 500 14px/1 "Martian Mono", monospace; color: var(--copper); margin-bottom: 10px; }
   .two { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: center; }
   .price p { margin: 6px 0; }
-  .code { font: 500 14px/1.4 "Martian Mono", monospace; color: #7a3418; }
-  details { border-top: 1px solid rgba(244,233,223,.18); padding: 14px 0; }
+  .code { font: 500 14px/1.4 "Martian Mono", monospace; color: #7a3418; text-transform: uppercase; }
+  .steps-one { grid-template-columns: 1fr; }
+  details { border-top: 1px solid rgba(244,233,223,.18); padding: 4px 0; }
   details:last-of-type { border-bottom: 1px solid rgba(244,233,223,.18); }
-  summary { cursor: pointer; font-weight: 600; }
-  details p { color: var(--text2); margin: 8px 0 0; }
-  footer { padding: 36px 0 56px; color: var(--text2); font-size: 15px; display: flex; gap: 20px; flex-wrap: wrap; }
+  summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+  details p { color: var(--text2); margin: 0 0 10px; }
+  footer { padding: 36px 0 56px; color: var(--text2); font-size: 15px; display: flex; gap: 4px 20px; flex-wrap: wrap; align-items: center; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
   @media (max-width: 760px) {
     .hero, .two { grid-template-columns: 1fr; }
     .grid3, .steps { grid-template-columns: 1fr; }
     .hero { padding-top: 20px; }
+    /* On a phone the how-to copy comes first, then its screenshot. */
+    .two > .phone { order: 2; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-  <header><img src="assets/icon-512.png" alt="" width="40" height="40"><span>Underchime</span></header>
+  <header><img src="assets/icon-80.png" alt="" width="40" height="40"><span>Underchime</span></header>
 
-  <main>
+  <main id="main">
     <section class="hero" aria-labelledby="title">
       <div>
         <h1 id="title">Ride the tune. Slip through the holes.</h1>
-        <p class="sub">Underchime is a music-box runner for iPhone. A steel bead rides a punched paper strip at the tune's tempo, and every hole is a door to the strip's other side.</p>
+        <p class="sub">Underchime is a music-box runner for iPhone. A steel bead rides a punched paper strip at the tune's tempo; flick over a hole and it slips through to the strip's other side.</p>
         <a class="cta" href="#how">See How It Plays</a>
-        <span class="soon">COMING SOON TO THE APP STORE · IPHONE</span>
+        <span class="soon">Coming soon to the App Store <span class="nowrap">for iPhone</span></span>
+        <button class="share" type="button" hidden>Share Underchime</button>
+        <span class="share-note" role="status" aria-live="polite"></span>
       </div>
-      <div class="phone"><img src="assets/game.webp" srcset="assets/game.webp 1x, assets/game@2x.webp 2x" width="390" height="844" alt="A steel bead on a celadon paper strip with sprocket holes, mechanism shadows printed through the paper, and pins and a steel comb standing on the paper ahead."></div>
+      <div class="phone"><img src="assets/game.webp" srcset="assets/game.webp 1x, assets/game@2x.webp 2x" width="390" height="844" fetchpriority="high" alt="A steel bead on a celadon paper strip with sprocket holes, mechanism shadows printed through the paper, and pins and a steel comb standing on the paper ahead."></div>
     </section>
 
     <section class="problem" aria-labelledby="problem">
@@ -160,16 +184,16 @@
       <div class="grid3">
         <div class="strip"><h3>Two faces, one strip</h3><p>Pins, steel combs, star wheels and hammers block lanes on one face. Below the paper they show as shadows, so you read both sides at once.</p></div>
         <div class="strip"><h3>Doors on the beat</h3><p>Every hole you slip through rings a chime in time with the tune. Thirty tunes on three reels, all composed and synthesised for the game.</p></div>
-        <div class="strip"><h3>Fair to try again</h3><p>Pass a refrain mark and an Encore plays on from there. Felt soaks up one knock. No lives, no timers, no waiting.</p></div>
+        <div class="strip"><h3>Fair to try again</h3><p>Pass a refrain mark and an Encore plays on from there. A Felt soaks up one knock. No lives, no timers, no waiting.</p></div>
       </div>
     </section>
 
     <section id="how" aria-labelledby="howto">
       <div class="two">
-        <div class="phone"><img src="assets/home.webp" srcset="assets/home.webp 1x, assets/home@2x.webp 2x" width="390" height="844" loading="lazy" alt="The Underchime home screen: a striped wordmark, a bead dropping through a lit hole, the Unspool button and the first reel's tunes."></div>
+        <div class="phone"><img src="assets/home.webp" srcset="assets/home.webp 1x, assets/home@2x.webp 2x" width="390" height="844" loading="lazy" decoding="async" alt="The Underchime home screen: a striped wordmark, a bead dropping through a lit hole, the Unspool button and the first reel's tunes."></div>
         <div>
           <h2 id="howto">How it plays</h2>
-          <ol class="steps" style="grid-template-columns: 1fr;">
+          <ol class="steps steps-one">
             <li><h3>Slide to steer</h3><p>The strip feeds at the tune's tempo. Drag sideways to move the bead across five lanes.</p></li>
             <li><h3>Flick to slip through</h3><p>Over a punched hole, flick up or down: the bead drops to the underside and the door chimes.</p></li>
             <li><h3>Collect the glints</h3><p>Twelve glints per tune, on both faces. Finish for one star, gather eight for two, all twelve for three.</p></li>
@@ -182,8 +206,9 @@
       <div class="strip">
         <h2 id="price">What it costs</h2>
         <p><strong>First Reel</strong>: ten tunes, free.</p>
-        <p><strong>Second Reel</strong> and <strong>Third Reel</strong>: ten tunes each, one-time purchases. <strong>Encore Tickets</strong>: a small pack of Encores and Felts.</p>
-        <p class="code">NO ADS · NO TRACKING · NO ACCOUNT · PLAYS OFFLINE</p>
+        <p><strong>Second Reel</strong> and <strong>Third Reel</strong>: ten tunes each, one-time purchases.</p>
+        <p><strong>Encore Tickets</strong>: optional, a small pack of Encores and Felts you can buy again.</p>
+        <p class="code"><span class="nowrap">No ads ·</span> <span class="nowrap">No tracking ·</span> <span class="nowrap">No account ·</span> <span class="nowrap">Plays offline</span></p>
       </div>
     </section>
 
@@ -201,7 +226,23 @@
     <span>© 2026 Underchime</span>
     <a href="support.html">Support</a>
     <a href="privacy.html">Privacy Policy</a>
+    <a href="llms.txt">For AI assistants (llms.txt)</a>
   </footer>
 </div>
+<script>
+  // Share button: native share sheet where available, else copy the link. No tracking, nothing stored.
+  (function () {
+    var btn = document.querySelector('.share'), note = document.querySelector('.share-note');
+    var url = 'https://nguyenvanlamm.github.io/underchime-site/';
+    var data = { title: 'Underchime', text: 'Underchime, a music-box runner for iPhone. Coming soon to the App Store.', url: url };
+    if (!btn || !(navigator.share || (navigator.clipboard && window.isSecureContext))) return;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      navigator.clipboard.writeText(url).then(function () { note.textContent = 'Link copied.'; },
+        function () { note.textContent = 'Copy this link: ' + url; });
+    });
+  })();
+</script>
 </body>
 </html>
