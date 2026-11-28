@@ -1,0 +1,28 @@
+# Underchime
+
+> A music-box runner for iPhone: a steel bead rides a punched paper strip at the tune's tempo, and flicking over a punched hole slips it through to the strip's underside. 30 tunes on 3 reels, composed for the game. English only. Coming soon to the App Store (not yet available to download).
+
+## How it plays
+
+- Slide to steer: the strip feeds at the tune's tempo; drag sideways to move the bead across five lanes.
+- Flick to slip through: over a punched hole, flick up or down and the bead drops to the other face; the door chimes in time with the tune.
+- Two faces, one strip: pins, steel combs, star wheels and hammers block lanes on one face only and show as shadows through the paper, so both sides can be read at once.
+- Collect the glints: twelve per tune, on both faces. Finishing earns one star, eight glints two, all twelve three.
+- Fair to try again: an Encore resumes from the last refrain mark passed; a Felt soaks up one knock. No lives, no timers, no waiting.
+
+## What it costs
+
+- First Reel: ten tunes, free.
+- Second Reel and Third Reel: ten tunes each, one-time in-app purchases, restorable on a new device.
+- Encore Tickets: an optional consumable pack of Encores and Felts.
+- No ads, no tracking, no account, no data collected. Progress stays on the device; the game plays offline.
+
+## Pages
+
+- [Home](https://nguyenvanlamm.github.io/underchime-site/): what the game is, how it plays, what it costs, questions
+- [Support](https://nguyenvanlamm.github.io/underchime-site/support.html): contact, how to play, Encore and Felt, purchases and restoring, progress
+- [Privacy Policy](https://nguyenvanlamm.github.io/underchime-site/privacy.html): what the game stores and never collects
+
+## Optional
+
+- [Full text](https://nguyenvanlamm.github.io/underchime-site/llms-full.txt): every page of this site as one Markdown file
